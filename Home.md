@@ -13,7 +13,19 @@ Finally, OLMT also has the capability to perform ensemble simulations.  Users ca
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/9095a56b-405f-431a-82d5-e54431053c36" />
 
 # Instructions
-## Chrysalis
-## Cades baseline
-## Perlmutter
+Installing OLMT and conda environment:
+ 
+Clone this repository
+cd elm-olmt
+
+Load the module for anaconda, if you have not already:  
+`module load <anaconda3>`  
+
+yml files are available for three machines:  Perlmultter (pm), Chrysalis and CADES-baseline (ORNL only).
+the following commands will set up and activate the conda environment using these files:  
+
+`conda env create -f OLMT_<machine>.yml `  
+`conda activate OLMT_<machine>`    
+
+
 
