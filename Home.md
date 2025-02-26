@@ -15,8 +15,9 @@ Finally, OLMT also has the capability to perform ensemble simulations.  Users ca
 # Instructions
 Installing OLMT and conda environment:
  
-Clone this repository
-cd elm-olmt
+Clone this repository:   
+`git clone git@github.com:dmricciuto/elm-olmt.git`  
+`cd elm-olmt`  
 
 Load the module for anaconda, if you have not already:  
 `module load <anaconda3>`  
@@ -27,6 +28,13 @@ the following commands will set up and activate the conda environment using thes
 `cd conda_envs`  
 `conda env create -f OLMT_<machine>.yml `  
 `conda activate OLMT_<machine>`    
+
+Now, you are ready to view and edit the run script.
+
+`cd ../runscripts`  
+Using your favorite editor, view the file **run_BGC.py**
+
+
 
 
 
