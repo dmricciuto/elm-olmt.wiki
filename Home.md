@@ -13,6 +13,7 @@ Finally, OLMT also has the capability to perform ensemble simulations.  Users ca
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/9095a56b-405f-431a-82d5-e54431053c36" />
 
 # Instructions
+These instructions currently work on 3 machines only:  Perlmutter (pm-cpu), Chrysalis, and CADES baseline. A more general set of instructions for installing on a new machine will be provided soon.
 Installing OLMT and conda environment:
  
 Clone this repository:   
@@ -23,7 +24,7 @@ Load the module for anaconda, if you have not already:
 `module load <anaconda3>`  
 
 yml files are available for three machines:  Perlmultter (pm), Chrysalis and CADES-baseline (ORNL only).
-the following commands will set up and activate the conda environment using these files:  
+the following commands will set up and activate the conda environment using these files (replace "machine" with the name of the machine you are on):  
 
 `cd conda_envs`  
 `conda env create -f OLMT_<machine>.yml `  
@@ -32,8 +33,21 @@ the following commands will set up and activate the conda environment using thes
 Now, you are ready to view and edit the run script.
 
 `cd ../runscripts`  
-Using your favorite editor, view the file **run_BGC.py**
+Using your favorite editor, view the file **run_BGC.py** or click [here](https://github.com/dmricciuto/elm-olmt/blob/main/runscripts/run_BGC.py) to view on Github. The default setup should work out of the box.  If you want to get started right away, you can launch this runscript simply by typing
+`python run_BGC.py`   
+This script will launch a full site simulation at the UMBS flux site (US-UMB) with short ad_spinup and final_spinups (for demonstration purposes), and a full transient simulation from 1850-2014.
 
+The first ~90 lines of the file are editable by the user to customize paths, run types and namelist options.
+the machine defaults are retrieved from the get_machine_info function,
+You may customize these paths in the script:
+caseroot - where new cases will go
+runroot - where the run directories will go
+modelroot - path to E3SM code directory. You must clone the E3SM repository separately.
+
+The following variables can be use to customize the type of run:   
+runtype = 'site'               site,latlon_list (list of lat/lon coordinates),or latlon_bbox (rectangular regions defined by min/max lat and lon values).  
+mettype = 'gswp3'              Type of met forcing to use (site, gswp3, crujra currently supported).  
+case_suffix = ''               Unique identifier for the case.  Case name will be (date)_(site/region)_(compset)_(suffix).  
 
 
 
