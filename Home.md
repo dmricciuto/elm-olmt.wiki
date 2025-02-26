@@ -30,7 +30,7 @@ the following commands will set up and activate the conda environment using thes
 `conda env create -f OLMT_<machine>.yml `  
 `conda activate OLMT_<machine>`    
 
-Now, you are ready to view and edit the run script.
+To use OLMT, you will need to activate this conda environment each time you log in. Now, you are ready to view and edit the run script.
 
 `cd ../runscripts`  
 Using your favorite editor, view the file **run_BGC.py** or click [here](https://github.com/dmricciuto/elm-olmt/blob/main/runscripts/run_BGC.py) to view on Github. The default setup should work out of the box.  If you want to get started right away, you can launch this runscript simply by typing
