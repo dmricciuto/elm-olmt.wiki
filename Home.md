@@ -1,5 +1,5 @@
- Jump to [General Instructions](#Instructions)   
-  Jump to [Chrysalis](#Chrysalis)
+ Jump to [Instructions](#Instructions)   
+
 
 # Overview
 The purpose of the Offline Land Model Testbed (OLMT) is to simplify the workflows for single site, regional and ensemble offline ELM simulations, which are otherwise cumbersome using only [CIME](https://github.com/ESMCI/cime). The new version in this repository replaces the command line interface. The user now can run a simulation using a single python run script that will perform the entire workflow.  This usually involves setting up three cases for biogeochemistry-enabled runs: the ad spinup, final spinup and transient simulations.  It is also possible to add additional cases beginning in later years where we apply treatment effects or otherwise modify forcings.  For example, in the [SPRUCE](https://mnspruce.ornl.gov) study we have 10 experimental treatments (different levels of temperature and CO2 modifications) that begin in 2015.  For those point simulations, we have a single run script that launches and manages 13 cases. 
