@@ -24,6 +24,7 @@ Load the module for anaconda, if you have not already:
 yml files are available for three machines:  Perlmultter (pm), Chrysalis and CADES-baseline (ORNL only).
 the following commands will set up and activate the conda environment using these files:  
 
+`cd conda_envs`  
 `conda env create -f OLMT_<machine>.yml `  
 `conda activate OLMT_<machine>`    
 
