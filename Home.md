@@ -50,10 +50,27 @@ runroot - where the run directories will go
 modelroot - path to E3SM code directory. You must clone the E3SM repository separately.
 
 The following variables can be use to customize the type of run:   
-runtype = 'site'               site,latlon_list (list of lat/lon coordinates),or latlon_bbox (rectangular regions defined by min/max lat and lon values).  
-mettype = 'gswp3'              Type of met forcing to use (site, gswp3, crujra currently supported).  
-case_suffix = ''               Unique identifier for the case.  Case name will be (date)_(site/region)_(compset)_(suffix).  
+`runtype = 'site'`        site,latlon_list (list of lat/lon coordinates),or latlon_bbox (rectangular regions defined by min/max lat and lon values).  
+`mettype = 'gswp3'`       Type of met forcing to use (site, gswp3, crujra currently supported).  
+`case_suffix = '' `       Unique identifier for the case.  Case name will be (date)_(site/region)_(compset)_(suffix).  
+
+If you are running a site simulation, add the site name or list of site names under the "if runtype == 'site" block. The site information is obtained from:  
+<inputdata>/lnd/clm2/PTCLM/(sitegroup)_sitedata.txt  (site coordinates).  
+<inputdata>/lnd/clm2/PTCLM/(sitegroup)_pftdata.txt   (site plant functional types).  
+<inputdata>/lnd/clm2/PTCLM/(sitegroup)_soildata.txt  (site soil texture).  
+Add the site group information in the same block.  For single site simulations, "numproc" should always be 1.  "numproc" is the number of processors assigned to each individual simulation.
+
+New sites and sitegroups can be added in the PTCLM directory.  
+For a list of point simulations to run, the lat/lon coordinates can be 
 
 
+
+Additional variables can be set to customize the simulation.
+
+**Calibration example**
+
+An example script for running model calibration is **run_FATES_calibrationexample.py**.  Using your favorite editor, you can view and edit this file.  As with the previous example, this setup should work out of the box.  If you want to get started right away, you can launch this runscript simply by typing
+`python run_FATES_calibrationexample.py`   
+ 
 
 
