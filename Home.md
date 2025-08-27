@@ -37,7 +37,7 @@ the following commands will set up and activate the conda environment using thes
 
 To use OLMT, you will need to activate this conda environment each time you log in. Now, you are ready to view and edit a configuration file
 
-**Revision 8/27/25 to use configuration files instead of run scripts**. 
+**Revision 8/27/25 to use configuration files instead of run scripts**  
 `cd ../config_files`  
 Using your favorite editor, view the file **BGC_site.py** or click [here](https://github.com/dmricciuto/elm-olmt/blob/main/config_files/BGC_site.cfg) to view on Github. The default setup should work out of the box.  If you want to get started right away, you can launch this runscript simply by typing
 `python run_BGC.py`   
@@ -80,7 +80,7 @@ The resolution is set by the "res" variable below.
 `nutrients` - nutrients to include in simulation:  C, CN, CNP, or none for SP mode.  
 `nutrient_comp` - nutrient competition mode:  ECA or RD.  
 `soil_decomp` - soil decomposition model:  RD or CTC.  
-FATES options:
+FATES options:  
 `use_fates` - Set to True to use the FATES model.  
 `fates_pft` - Index of FATES PFT to use.  
 `pft_duplicates` - create a FATES parameter file with the fates_pft duplicated n times.  Useful for UQ applications.  
