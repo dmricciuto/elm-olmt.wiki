@@ -44,16 +44,16 @@ This script will launch a full site simulation at the Missouri Ozark flux site (
 
 The cfg file can be use to customize simulations in the following sections:
 [machine]
-`machine_name` - machine to use (if omitted, olmt will try to auto-detect the machine)
-`modelroot` - path to E3SM code directory. You must clone the E3SM repository separately.
-`caseroot` - where new cases will go (optional, will use machine default if omitted)
-`runroot` - where the run directories (optional, will use machine default if omitted)
-`queue` - queue to submit (optional, will use machine default if omitted)
+`machine_name` - machine to use (if omitted, olmt will try to auto-detect the machine).  
+`modelroot` - path to E3SM code directory. You must clone the E3SM repository separately.  
+`caseroot` - where new cases will go (optional, will use machine default if omitted).  
+`runroot` - where the run directories (optional, will use machine default if omitted).  
+`queue` - queue to submit (optional, will use machine default if omitted).  
 
 [simulation]  
-`runtype = 'site'`        site,latlon_list (list of lat/lon coordinates),or latlon_bbox (rectangular regions defined by min/max lat and lon values).  
-`mettype = 'gswp3'`       Type of met forcing to use (site, gswp3, crujra currently supported).  
-`case_suffix = '' `       Unique identifier for the case.  Case name will be (date)_(site/region)_(compset)_(suffix).  
+`runtype` - can be site,latlon_list (list of lat/lon coordinates),or latlon_bbox (rectangular regions defined by min/max lat and lon values).  
+`mettype' -  Type of met forcing to use (site, gswp3, crujra currently supported).  
+`case_suffix` -  Unique identifier for the case.  Case name will be (date)_(site/region)_(compset)_(suffix).  
 
 If you are running a site simulation, add the site name or list of site names under the "if runtype == 'site" block. The site information is obtained from:  
 <inputdata>/lnd/clm2/PTCLM/(sitegroup)_sitedata.txt  (site coordinates).  
