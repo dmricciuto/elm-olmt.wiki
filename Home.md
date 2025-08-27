@@ -43,7 +43,7 @@ Using your favorite editor, view the file **BGC_site.py** or click [here](https:
 This script will launch a full site simulation at the Missouri Ozark flux site (US-MOz) with ad_spinup and final spinup, and a full transient simulation from 1850-2014.
 
 The cfg file can be use to customize simulations in the following sections:  
-`[machine]`. 
+`[machine]`      
 `machine_name` - machine to use (if omitted, olmt will try to auto-detect the machine).  
 `modelroot` - path to E3SM code directory. You must clone the E3SM repository separately.  
 `caseroot` - where new cases will go (optional, will use machine default if omitted).  
@@ -80,8 +80,30 @@ The resolution is set by the "res" variable below.
 `nutrient_comp` - nutrient competition mode:  ECA or RD.  
 `soil_decomp` - soil decomposition model:  RD or CTC.  
 
+`[run_lengths]`  
+`nyears_ad` - Number of years to run ad spinup.  
+`nyears_final` - Number of years to run final spinup.    
+`nyears_trans` - Number of years to run transient simulation.  
+`trans_startyear` - Year to start transient simulation (usually 1850).  
 
-Additional variables can be set to customize the simulation.
+`[case options]`  
+Add here the options you would typically add to user_nl_elm to customize your simulation.
+The example provided is:
+`use_nofire = .true.` which disables the fire model.
+
+The options below pertain to ensemble simulations and uncertainty quantification. They can be deleted if ensemble simulations are not desired.  
+
+`[ensemble]`  
+`parm_list` - List of parameters to use in the ensemble. format is [parameter_name pft min_val max_val] where pft is the pft index to modify. If it is column level parameter, set this index to 0. Min_val is the minimum allowable value for the parameter, and max_val is the maximum allowable value. Parameter samples will be constrained to this range.  
+`nsamples` - Number of samples to generate in the ensemble.  
+`np_ensemble` - Number of ensemble members to run in parallel.  
+`ensemble_file` - Provided list of samples, where each column corresponds to the parameter row in 'parm_list' and each row represents an ensemble member. If not provided, olmt will produce random samples.  
+ 
+`[postprocessing]`  
+`variables` - list of variables for which to perform ensemble post-processing, surrogate model construction and UQ.   
+`startyear` - Starting year for postprocessing.  
+`endyear` - ending year for postprocessing.  
+`frequency` - Desired frequency for postprocessing.  Annual, monthly and daily currently supported.  
 
 **Calibration example**
 
