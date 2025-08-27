@@ -42,8 +42,8 @@ Using your favorite editor, view the file **BGC_site.py** or click [here](https:
 `python run_BGC.py`   
 This script will launch a full site simulation at the Missouri Ozark flux site (US-MOz) with ad_spinup and final spinup, and a full transient simulation from 1850-2014.
 
-The cfg file can be use to customize simulations in the following sections:
-[machine]
+The cfg file can be use to customize simulations in the following sections:  
+`[machine]`. 
 `machine_name` - machine to use (if omitted, olmt will try to auto-detect the machine).  
 `modelroot` - path to E3SM code directory. You must clone the E3SM repository separately.  
 `caseroot` - where new cases will go (optional, will use machine default if omitted).  
@@ -52,15 +52,18 @@ The cfg file can be use to customize simulations in the following sections:
 
 [simulation]  
 `runtype` - can be site,latlon_list (list of lat/lon coordinates),or latlon_bbox (rectangular regions defined by min/max lat and lon values).  
-`mettype' -  Type of met forcing to use (site, gswp3, crujra currently supported).  
 `case_suffix` -  Unique identifier for the case.  Case name will be (date)_(site/region)_(compset)_(suffix).  
+`sites` - Site(s) to run (comma-separate if multiple sites).  Assuming runtype is 'site'.  
+`sitegroup` - Site group to run, assuming runtype is 'site'.
 
-If you are running a site simulation, add the site name or list of site names under the "if runtype == 'site" block. The site information is obtained from:  
+The site and sitegroup information is obtained from:  
 <inputdata>/lnd/clm2/PTCLM/(sitegroup)_sitedata.txt  (site coordinates).  
 <inputdata>/lnd/clm2/PTCLM/(sitegroup)_pftdata.txt   (site plant functional types).  
 <inputdata>/lnd/clm2/PTCLM/(sitegroup)_soildata.txt  (site soil texture).  
-Add the site group information in the same block.  For single site simulations, "numproc" should always be 1.  "numproc" is the number of processors assigned to each individual simulation.
 New sites and sitegroups can be added in the PTCLM directory.  
+
+`numproc` is the number of processors assigned to each individual simulation.  If omitted or if runtype is 'site', will assume 1.
+
 
 For a list of point simulations to run ("latlon_list" option), the lat/lon coordinates are specified as a .csv file set as the "point_list_file". For running a rectangular region ("latlon_bbox" option), the latitude and longitude bounds are specified below.  
 `lat_bounds = [-90,90]`  
@@ -68,9 +71,14 @@ For a list of point simulations to run ("latlon_list" option), the lat/lon coord
 For both the latlon_list, latlon_bbox options, the number of processors may set using the numproc variable.  Note that the number of processors _must_ be less than or equal to the number of active land grid cells in the simulation.
 
 The resolution is set by the "res" variable below.  
-`res = 'hcru_hcru'`          #Resolution of global files to extract from.  
+`res = 'hcru_hcru'`          #Resolution of global files to extract from.   
+`mettype` -  Type of met forcing to use (site, gswp3, crujra currently supported).   
+`use_cpl_bypass` - Use the coupler bypass option ('ICB' composts), True or False.  
 
-
+`[biogeochemistry]`  
+`nutrients` - nutrients to include in simulation:  C, CN, CNP, or none for SP mode.  
+`nutrient_comp` - nutrient competition mode:  ECA or RD.  
+`soil_decomp` - soil decomposition model:  RD or CTC.  
 
 
 Additional variables can be set to customize the simulation.
