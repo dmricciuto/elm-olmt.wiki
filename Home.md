@@ -38,19 +38,19 @@ the following commands will set up and activate the conda environment using thes
 To use OLMT, you will need to activate this conda environment each time you log in. Now, you are ready to view and edit a configuration file
 
 `cd ../config_files`  
-Using your favorite editor, view the file **BGC_site.py** or click [here](https://github.com/dmricciuto/elm-olmt/blob/main/config_files/BGC_site.py) to view on Github. The default setup should work out of the box.  If you want to get started right away, you can launch this runscript simply by typing
+Using your favorite editor, view the file **BGC_site.py** or click [here](https://github.com/dmricciuto/elm-olmt/blob/main/config_files/BGC_site.cfg) to view on Github. The default setup should work out of the box.  If you want to get started right away, you can launch this runscript simply by typing
 `python run_BGC.py`   
 This script will launch a full site simulation at the Missouri Ozark flux site (US-MOz) with ad_spinup and final spinup, and a full transient simulation from 1850-2014.
 
 The cfg file can be use to customize simulations in the following sections:  
-`[machine]`      
+`**[machine]**`      
 `machine_name` - machine to use (if omitted, olmt will try to auto-detect the machine).  
 `modelroot` - path to E3SM code directory. You must clone the E3SM repository separately.  
 `caseroot` - where new cases will go (optional, will use machine default if omitted).  
 `runroot` - where the run directories (optional, will use machine default if omitted).  
 `queue` - queue to submit (optional, will use machine default if omitted).  
 
-[simulation]  
+`**[simulation]**`  
 `runtype` - can be site,latlon_list (list of lat/lon coordinates),or latlon_bbox (rectangular regions defined by min/max lat and lon values).  
 `case_suffix` -  Unique identifier for the case.  Case name will be (date)_(site/region)_(compset)_(suffix).  
 `sites` - Site(s) to run (comma-separate if multiple sites).  Assuming runtype is 'site'.  
@@ -75,7 +75,7 @@ The resolution is set by the "res" variable below.
 `mettype` -  Type of met forcing to use (site, gswp3, crujra currently supported).   
 `use_cpl_bypass` - Use the coupler bypass option ('ICB' composts), True or False.  
 
-`[biogeochemistry]`  
+`**[biogeochemistry]**`  
 `nutrients` - nutrients to include in simulation:  C, CN, CNP, or none for SP mode.  
 `nutrient_comp` - nutrient competition mode:  ECA or RD.  
 `soil_decomp` - soil decomposition model:  RD or CTC.  
@@ -86,20 +86,20 @@ The resolution is set by the "res" variable below.
 `nyears_trans` - Number of years to run transient simulation.  
 `trans_startyear` - Year to start transient simulation (usually 1850).  
 
-`[case options]`  
+`**[case options]**`  
 Add here the options you would typically add to user_nl_elm to customize your simulation.
 The example provided is:
 `use_nofire = .true.` which disables the fire model.
 
 The options below pertain to ensemble simulations and uncertainty quantification. They can be deleted if ensemble simulations are not desired.  
 
-`[ensemble]`  
+`**[ensemble]**`  
 `parm_list` - List of parameters to use in the ensemble. format is [parameter_name pft min_val max_val] where pft is the pft index to modify. If it is column level parameter, set this index to 0. Min_val is the minimum allowable value for the parameter, and max_val is the maximum allowable value. Parameter samples will be constrained to this range.  
 `nsamples` - Number of samples to generate in the ensemble.  
 `np_ensemble` - Number of ensemble members to run in parallel.  
 `ensemble_file` - Provided list of samples, where each column corresponds to the parameter row in 'parm_list' and each row represents an ensemble member. If not provided, olmt will produce random samples.  
  
-`[postprocessing]`  
+`**[postprocessing]**`  
 `variables` - list of variables for which to perform ensemble post-processing, surrogate model construction and UQ.   
 `startyear` - Starting year for postprocessing.  
 `endyear` - ending year for postprocessing.  
