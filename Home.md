@@ -35,21 +35,22 @@ the following commands will set up and activate the conda environment using thes
 `conda env create -f OLMT_<machine>.yml `  
 `conda activate OLMT_<machine>`    
 
-To use OLMT, you will need to activate this conda environment each time you log in. Now, you are ready to view and edit the run script.
+To use OLMT, you will need to activate this conda environment each time you log in. Now, you are ready to view and edit a configuration file
 
-`cd ../runscripts`  
-Using your favorite editor, view the file **run_BGC.py** or click [here](https://github.com/dmricciuto/elm-olmt/blob/main/runscripts/run_BGC.py) to view on Github. The default setup should work out of the box.  If you want to get started right away, you can launch this runscript simply by typing
+`cd ../config_files`  
+Using your favorite editor, view the file **BGC_site.py** or click [here](https://github.com/dmricciuto/elm-olmt/blob/main/config_files/BGC_site.py) to view on Github. The default setup should work out of the box.  If you want to get started right away, you can launch this runscript simply by typing
 `python run_BGC.py`   
-This script will launch a full site simulation at the UMBS flux site (US-UMB) with short ad_spinup and final_spinups (for demonstration purposes), and a full transient simulation from 1850-2014.
+This script will launch a full site simulation at the Missouri Ozark flux site (US-MOz) with ad_spinup and final spinup, and a full transient simulation from 1850-2014.
 
-The first ~90 lines of the file are editable by the user to customize paths, run types and namelist options.
-the machine defaults are retrieved from the get_machine_info function,
-You may customize these paths in the script:
-caseroot - where new cases will go
-runroot - where the run directories will go
-modelroot - path to E3SM code directory. You must clone the E3SM repository separately.
+The cfg file can be use to customize simulations in the following sections:
+[machine]
+`machine_name` - machine to use (if omitted, olmt will try to auto-detect the machine)
+`modelroot` - path to E3SM code directory. You must clone the E3SM repository separately.
+`caseroot` - where new cases will go (optional, will use machine default if omitted)
+`runroot` - where the run directories (optional, will use machine default if omitted)
+`queue` - queue to submit (optional, will use machine default if omitted)
 
-The following variables can be use to customize the type of run:   
+[simulation]  
 `runtype = 'site'`        site,latlon_list (list of lat/lon coordinates),or latlon_bbox (rectangular regions defined by min/max lat and lon values).  
 `mettype = 'gswp3'`       Type of met forcing to use (site, gswp3, crujra currently supported).  
 `case_suffix = '' `       Unique identifier for the case.  Case name will be (date)_(site/region)_(compset)_(suffix).  
