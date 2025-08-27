@@ -37,13 +37,14 @@ the following commands will set up and activate the conda environment using thes
 
 To use OLMT, you will need to activate this conda environment each time you log in. Now, you are ready to view and edit a configuration file
 
+**Revision 8/27/25 to use configuration files instead of run scripts**
 `cd ../config_files`  
 Using your favorite editor, view the file **BGC_site.py** or click [here](https://github.com/dmricciuto/elm-olmt/blob/main/config_files/BGC_site.cfg) to view on Github. The default setup should work out of the box.  If you want to get started right away, you can launch this runscript simply by typing
 `python run_BGC.py`   
 This script will launch a full site simulation at the Missouri Ozark flux site (US-MOz) with ad_spinup and final spinup, and a full transient simulation from 1850-2014.
 
 The cfg file can be use to customize simulations in the following sections:  
-`**[machine]**`      
+**[machine]**      
 `machine_name` - machine to use (if omitted, olmt will try to auto-detect the machine).  
 `modelroot` - path to E3SM code directory. You must clone the E3SM repository separately.  
 `caseroot` - where new cases will go (optional, will use machine default if omitted).  
@@ -80,7 +81,7 @@ The resolution is set by the "res" variable below.
 `nutrient_comp` - nutrient competition mode:  ECA or RD.  
 `soil_decomp` - soil decomposition model:  RD or CTC.  
 
-`[run_lengths]`  
+**[run_lengths]**  
 `nyears_ad` - Number of years to run ad spinup.  
 `nyears_final` - Number of years to run final spinup.    
 `nyears_trans` - Number of years to run transient simulation.  
@@ -105,10 +106,11 @@ The options below pertain to ensemble simulations and uncertainty quantification
 `endyear` - ending year for postprocessing.  
 `frequency` - Desired frequency for postprocessing.  Annual, monthly and daily currently supported.  
 
-**Calibration example**
-
-An example script for running model calibration is **run_FATES_calibrationexample.py**.  Using your favorite editor, you can view and edit this file.  As with the previous example, this setup should work out of the box.  If you want to get started right away, you can launch this runscript simply by typing
-`python run_FATES_calibrationexample.py`   
+**[observations]**
+If you want to calibrate model parameters, you must provide observations.  Currently, olmt supports obtaining observations from standardized fluxnet files. Additional options to customize observations for calibration will be provided later.  
+`location` - Path for standard fluxnet observation files.
+`variables`- list of variables to use for calibration. Currently supports GPP, ER, NEE, EFLX_LH_TOT, FSH
+Note olmt will use the frequency defined under postprocessing for calibration.  Calibration variables must also be included under the postprocessing variables.  
  
 
 
