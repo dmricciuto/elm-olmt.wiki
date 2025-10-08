@@ -116,5 +116,7 @@ If you want to calibrate model parameters, you must provide observations.  Curre
 `variables`- list of variables to use for calibration. Currently supports GPP, ER, NEE, EFLX_LH_TOT, FSH
 Note olmt will use the frequency defined under postprocessing for calibration.  Calibration variables must also be included under the postprocessing variables.  
  
+To run the simulation, from the elm-olmt directory do:
+./elm-olmt -c config_files/[config_file]
 
 
