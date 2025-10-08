@@ -117,6 +117,6 @@ If you want to calibrate model parameters, you must provide observations.  Curre
 Note olmt will use the frequency defined under postprocessing for calibration.  Calibration variables must also be included under the postprocessing variables.  
  
 To run the simulation, from the elm-olmt directory do:  
-./elm-olmt -c config_files/[config_file]
+./elm-olmt.py -c config_files/[config_file]
 
 
