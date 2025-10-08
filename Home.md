@@ -25,7 +25,7 @@ Load the module for anaconda, if you have not already:
 Where `<anaconda3>` represents machine-specific modules:
     
 *   Chrysalis:   anaconda3
-*   Cades-baseline:  python/3.11-anaconda3 
+*   Cades-baseline:  miniforge3/24.11.3-0 
 *   Perlmutter:      conda/Miniforge3-24.7.1-0 AND python/3.11   
 
 yml files are available for three machines:  Perlmultter (pm), Chrysalis and CADES-baseline (ORNL only).
