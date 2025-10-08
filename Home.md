@@ -39,8 +39,8 @@ To use OLMT, you will need to activate this conda environment each time you log 
 
 **Revision 8/27/25 to use configuration files instead of run scripts**  
 `cd ../config_files`  
-Using your favorite editor, view the file **BGC_site.py** or click [here](https://github.com/dmricciuto/elm-olmt/blob/main/config_files/BGC_site.cfg) to view on Github. The default setup should work out of the box.  If you want to get started right away, you can launch this runscript simply by typing
-`python run_BGC.py`   
+Using your favorite editor, view the file **BGC_site.cfg** or click [here](https://github.com/dmricciuto/elm-olmt/blob/main/config_files/BGC_site.cfg) to view on Github. The default setup should work out of the box.  If you want to get started right away, you can launch this configuration simply by going back to the elm_olmt directory and typing:
+`./elm-olmt -c config_files/BGC_site.cfg`   
 This script will launch a full site simulation at the Missouri Ozark flux site (US-MOz) with ad_spinup and final spinup, and a full transient simulation from 1850-2014.
 
 The cfg file can be use to customize simulations in the following sections:  
