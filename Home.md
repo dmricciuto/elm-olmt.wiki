@@ -43,80 +43,20 @@ Using your favorite editor, view the file **BGC_site.cfg** or click [here](https
 `./elm-olmt -c config_files/BGC_site.cfg`   
 This script will launch a full site simulation at the Missouri Ozark flux site (US-MOz) with ad_spinup and final spinup, and a full transient simulation from 1850-2014.
 
-The cfg file can be use to customize simulations in the following sections:  
-**[machine]**      
-`machine_name` - machine to use (if omitted, olmt will try to auto-detect the machine).  
-`modelroot` - path to E3SM code directory. You must clone the E3SM repository separately.  
-`caseroot` - where new cases will go (optional, will use machine default if omitted).  
-`runroot` - where the run directories (optional, will use machine default if omitted).  
-`queue` - queue to submit (optional, will use machine default if omitted).  
+For more information on configuring OLMT, see:
+[Configuration Options](Configuration)   
 
-**[simulation]**  
-`runtype` - can be site,latlon_list (list of lat/lon coordinates),or latlon_bbox (rectangular regions defined by min/max lat and lon values).  
-`case_suffix` -  Unique identifier for the case.  Case name will be (date)_(site/region)_(compset)_(suffix).  
-`sites` - Site(s) to run (comma-separate if multiple sites).  Assuming runtype is 'site'.  
-`sitegroup` - Site group to run, assuming runtype is 'site'.
-
-The site and sitegroup information is obtained from:  
+Note the site and sitegroup information is obtained from:  
 <inputdata>/lnd/clm2/PTCLM/(sitegroup)_sitedata.txt  (site coordinates).  
 <inputdata>/lnd/clm2/PTCLM/(sitegroup)_pftdata.txt   (site plant functional types).  
 <inputdata>/lnd/clm2/PTCLM/(sitegroup)_soildata.txt  (site soil texture).  
 New sites and sitegroups can be added in the PTCLM directory.  
 
-`numproc` is the number of processors assigned to each individual simulation.  If omitted or if runtype is 'site', will assume 1.
+For ensemble simulations, we use a "parm_list" file to identify parameters to vary in the ensemble.  The format is:  
+[parameter_name pft min_val max_val]   
+where pft is the pft index to modify. If it is column level parameter, set this index to 0. Min_val is the minimum allowable value for the parameter, and max_val is the maximum allowable value. Parameter samples will be constrained to this range.  
 
-
-For a list of point simulations to run ("latlon_list" option), the lat/lon coordinates are specified as a .csv file set as the "point_list_file". For running a rectangular region ("latlon_bbox" option), the latitude and longitude bounds are specified below.  
-`lat_bounds = [-90,90]`  
-`lon_bounds = [-180,180]`  
-For both the latlon_list, latlon_bbox options, the number of processors may set using the numproc variable.  Note that the number of processors _must_ be less than or equal to the number of active land grid cells in the simulation.
-
-The resolution is set by the "res" variable below.  
-`res = 'hcru_hcru'`          #Resolution of global files to extract from.   
-`mettype` -  Type of met forcing to use (site, gswp3, crujra currently supported).   
-`use_cpl_bypass` - Use the coupler bypass option ('ICB' composts), True or False.  
-
-**[biogeochemistry]**      
-`nutrients` - nutrients to include in simulation:  C, CN, CNP, or none for SP mode.  
-`nutrient_comp` - nutrient competition mode:  ECA or RD.  
-`soil_decomp` - soil decomposition model:  RD or CTC.  
-FATES options:  
-`use_fates` - Set to True to use the FATES model.  
-`fates_pft` - Index of FATES PFT to use.  
-`pft_duplicates` - create a FATES parameter file with the fates_pft duplicated n times.  Useful for UQ applications.  
-
-**[run_lengths]**  
-`nyears_ad` - Number of years to run ad spinup.  
-`nyears_final` - Number of years to run final spinup.    
-`nyears_trans` - Number of years to run transient simulation.  
-`trans_startyear` - Year to start transient simulation (usually 1850).  
-
-**[case options]**  
-Add here the options you would typically add to user_nl_elm to customize your simulation.
-The example provided is:
-`use_nofire = .true.` which disables the fire model.
-
-The options below pertain to ensemble simulations and uncertainty quantification. They can be deleted if ensemble simulations are not desired.  
-
-**[ensemble]**  
-`parm_list` - List of parameters to use in the ensemble. format is [parameter_name pft min_val max_val] where pft is the pft index to modify. If it is column level parameter, set this index to 0. Min_val is the minimum allowable value for the parameter, and max_val is the maximum allowable value. Parameter samples will be constrained to this range.  
-`nsamples` - Number of samples to generate in the ensemble.  
-`np_ensemble` - Number of ensemble members to run in parallel.  
-`ensemble_file` - Provided list of samples, where each column corresponds to the parameter row in 'parm_list' and each row represents an ensemble member. If not provided, olmt will produce random samples.  
  
-**[postprocessing]**  
-`variables` - list of variables for which to perform ensemble post-processing, surrogate model construction and UQ.   
-`startyear` - Starting year for postprocessing.  
-`endyear` - ending year for postprocessing.  
-`frequency` - Desired frequency for postprocessing.  Annual, monthly and daily currently supported.  
 
-**[observations]**
-If you want to calibrate model parameters, you must provide observations.  Currently, olmt supports obtaining observations from standardized fluxnet files. Additional options to customize observations for calibration will be provided later.  
-`location` - Path for standard fluxnet observation files.
-`variables`- list of variables to use for calibration. Currently supports GPP, ER, NEE, EFLX_LH_TOT, FSH
-Note olmt will use the frequency defined under postprocessing for calibration.  Calibration variables must also be included under the postprocessing variables.  
- 
-To run the simulation, from the elm-olmt directory do:  
-./elm-olmt.py -c config_files/[config_file]
 
 
