@@ -84,7 +84,7 @@ This page provides a comprehensive list of all configuration options available i
 | Key            | Description                                                                                     | Example Value                                      |
 |----------------|-------------------------------------------------------------------------------------------------|--------------------------------------------------|
 | `use_nofire`   | Whether to disable fire modeling.                                                               | `.true.`                                         |
-| `humhol`       | Whether to enable humhol (humification and holocene) modeling.                                  | `.true.`                                         |
+| `humhol`       | enable humhol (2-column hummock and hollow microtopography).                                  | `.true.`                                         |
 
 
 ---
