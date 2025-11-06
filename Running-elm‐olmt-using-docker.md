@@ -5,13 +5,13 @@ You will build a self-contained Docker image that runs the E3SM Land Model (ELM)
 
 ## 🧪 1. Install Docker Desktop
 
-If you don’t already have Docker:
+If you don’t already have Docker Desktop:
 
-* **Windows / macOS**
+* **On Windows / macOS**
   Download and install [[Docker Desktop](https://www.docker.com/products/docker-desktop/)](https://www.docker.com/products/docker-desktop/).
   Ensure Docker Desktop is running before continuing.
 
-* **Linux**
+* **On Linux**
   Install Docker Engine via your package manager, e.g.:
 
   ```bash
@@ -38,6 +38,7 @@ If it prints a welcome message, you’re ready to go.
 
 ## 🧱 2. Prepare model directories on host
 
+Open a terminal window.
 Create a base directory for your model code, input data, and outputs:
 
 ```bash
