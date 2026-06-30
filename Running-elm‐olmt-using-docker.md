@@ -8,7 +8,7 @@ You will build a self-contained Docker image that runs the E3SM Land Model (ELM)
 If you don’t already have Docker Desktop:
 
 * **On Windows / macOS**
-  Download and install [[Docker Desktop](https://www.docker.com/products/docker-desktop/)](https://www.docker.com/products/docker-desktop/).
+  Download and install [Docker Desktop](https://www.docker.com/products/docker-desktop/).
   Ensure Docker Desktop is running before continuing.
 
 * **On Linux**
@@ -69,12 +69,13 @@ git clone git@github.com:dmricciuto/elm-olmt.git
 cd elm-olmt
 ```
 
-### Download E3SM input data on host
+### Prepare E3SM input data on host
 
 ```bash
 cd ~/models/inputdata
-[copy your E3SM input data here.  TBD - link to repository]
 ```
+
+Copy or mount the E3SM input data tree here. The Docker examples mount this host directory at `/inputdata` inside the container, and Docker-oriented OLMT configs should use paths under `/inputdata`.
 
 ---
 
@@ -176,12 +177,12 @@ Navigate to the OLMT directory:
 cd /code/elm-olmt
 ```
 
-Now follow the examples on the [[ELM-OLMT GitHub Wiki](https://github.com/dmricciuto/elm-olmt/wiki)](https://github.com/dmricciuto/elm-olmt/wiki).
+Now follow the examples on the [ELM-OLMT GitHub Wiki](https://github.com/dmricciuto/elm-olmt/wiki).
 
 Example:
 
 ```bash
-./elm_olmt -c config_files/BGC_site.cfg
+./elm_olmt.py -c config_files/BGC_site.cfg
 ```
 
 All model files will appear in:
@@ -195,9 +196,9 @@ Model output files will be located in
 ```
 /output/e3sm_run/[casedir]/run
 ```
-Where [casedir] is the directory created by olmt of the form:
-[date]_[site/region]_[compset]_[suffix]
-
+where `[casedir]` is the directory created by OLMT, with names of the form:
+```
+[date]_[site-or-region]_[compset]_[suffix]
 ```
 
 which corresponds to the Docker volume `elmoutput`.
